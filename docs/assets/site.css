@@ -1,0 +1,148 @@
+/* Site de présentation de Merlin Cockpit : statique, sans script.
+   Palette et proportions reprises du site de Merlin Zen Tools ; thème clair ou sombre selon le système. */
+:root{
+  color-scheme:light dark;
+  --bg:#fff;--surface:#f8fafc;--sunken:#f1f5f9;--border:#e2e8f0;--border-strong:#cbd5e1;
+  --text:#0f172a;--muted:#475569;--accent:#2563eb;--accent-text:#fff;--chip-bg:#dbeafe;--chip-text:#1e3a8a;
+  --success:#15803d;--warning:#b45309;--danger:#dc2626;--mark-bg:#fff;
+  --shadow:0 20px 40px -16px #0f172a38;
+  --radius:12px;--wrap:1200px;
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f172a;--surface:#1e293b;--sunken:#162033;--border:#334155;--border-strong:#475569;
+    --text:#f8fafc;--muted:#94a3b8;--accent:#60a5fa;--accent-text:#0f172a;--chip-bg:#1e3a8a;--chip-text:#bfdbfe;
+    --success:#22c55e;--warning:#f59e0b;--danger:#f87171;--mark-bg:#f8fafc;--shadow:0 28px 56px -16px #020617b3}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+img{max-width:100%;height:auto;display:block}
+code{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--sunken);border:1px solid var(--border);border-radius:6px;padding:.1em .4em}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.ico{width:20px;height:20px;flex:none}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--accent-text);padding:8px 14px;border-radius:8px;z-index:20}
+.skip:focus{left:16px}
+
+/* En-tête */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.top .wrap{display:flex;align-items:center;gap:28px;min-height:76px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;flex:none}
+.mark{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--mark-bg);border:1px solid var(--border);overflow:hidden}
+.mark img{width:40px;height:40px}
+.brand b{display:block;font-size:19px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.brand b span,.h-acc{color:var(--accent)}
+.brand small{display:block;font-size:13px;color:var(--muted);line-height:1.3}
+.nav{display:flex;gap:22px;font-size:15px}
+.nav a{color:var(--muted);text-decoration:none}
+.nav a:hover{color:var(--text)}
+.top-end{margin-left:auto;display:flex;align-items:center;gap:18px}
+.lang{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.lang a{color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.lang a[aria-current]{color:var(--text);border-bottom-color:var(--accent)}
+.lang span{color:var(--border-strong)}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px;text-decoration:none;border-radius:10px;padding:12px 22px;border:1px solid transparent;line-height:1.2}
+.btn.primary{background:var(--accent);color:var(--accent-text)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:var(--border-strong);color:var(--text)}
+.btn.ghost:hover{background:var(--surface)}
+.btn.sm{padding:8px 14px;font-size:15px}
+
+/* Héros */
+.hero{padding:64px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:56px;align-items:center}
+h1{font-size:48px;line-height:1.2;letter-spacing:-.025em;font-weight:600;margin:0 0 20px}
+.lead{font-size:19px;color:var(--muted);margin:0 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:26px}
+.checks{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--muted);font-size:15px}
+.checks li{display:flex;align-items:center;gap:8px}
+.checks .ico{width:18px;height:18px;color:var(--success)}
+.compat{margin:22px 0 0;font-size:14px;color:var(--muted)}
+.compat b{color:var(--text);font-weight:600}
+
+/* Captures dans un cadre de fenêtre */
+.shot{margin:0}
+.frame{border:1px solid var(--border-strong);border-radius:var(--radius);overflow:hidden;background:#0b1220;box-shadow:var(--shadow)}
+.frame-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--border);font-size:13px;color:var(--muted)}
+.frame-bar i{width:10px;height:10px;border-radius:50%;background:var(--border-strong)}
+.frame-bar span{margin-left:8px}
+.shot figcaption{font-size:14px;color:var(--muted);margin-top:12px}
+
+/* Sections */
+.section{padding:72px 0;border-top:1px solid var(--border)}
+.section.alt{background:var(--surface)}
+.section h2{font-size:34px;line-height:1.25;letter-spacing:-.02em;font-weight:600;margin:0 0 14px}
+.section .intro{font-size:18px;color:var(--muted);max-width:760px;margin:0 0 40px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.section.alt .card{background:var(--bg)}
+.card h3{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;margin:0 0 8px}
+.card h3 .ico{color:var(--accent);width:22px;height:22px}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.note{margin:28px 0 0;color:var(--muted);font-size:16px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Merlin Advice */
+.split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:48px;align-items:center}
+.bullets{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.bullets li{padding-left:18px;border-left:3px solid var(--accent)}
+.bullets b{display:block;font-weight:600}
+.bullets span{color:var(--muted);font-size:16px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:56px}
+
+/* Couleurs des faisceaux */
+.legend{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.legend li{display:flex;align-items:center;gap:8px;font-size:15px;background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:4px 12px}
+.legend i{width:10px;height:10px;border-radius:50%}
+
+/* Étapes */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--chip-bg);color:var(--chip-text);font-weight:600;margin-bottom:14px}
+.steps h3{font-size:18px;font-weight:600;margin:0 0 8px}
+.steps p{margin:0;color:var(--muted);font-size:16px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:32px;font-size:15px}
+.flow div{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 16px}
+.flow div b{display:block;font-weight:600}
+.flow div span{color:var(--muted);font-size:14px}
+.flow em{color:var(--muted);font-style:normal}
+
+/* Merlin Omnivision */
+.omni .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center}
+.omni .ctas{margin:0}
+
+/* Questions fréquentes */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px;margin:0}
+.faq dt{font-weight:600;font-size:17px}
+.faq dd{margin:6px 0 16px;color:var(--muted);font-size:16px}
+
+/* Pied de page */
+.foot{border-top:1px solid var(--border);padding:48px 0 36px;font-size:15px}
+.foot .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+.foot h4{font-size:14px;text-transform:none;color:var(--muted);font-weight:600;margin:0 0 12px}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.foot ul a{color:var(--text);text-decoration:none}
+.foot ul a:hover{color:var(--accent)}
+.legal{margin:36px 0 0;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:14px}
+
+/* Écrans moyens et petits */
+@media (max-width:1080px){
+  .nav{display:none}
+  .hero .wrap,.split,.omni .wrap{grid-template-columns:1fr}
+  .grid,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:700px){
+  body{font-size:16px}
+  h1{font-size:34px}
+  .section{padding:52px 0}
+  .section h2{font-size:27px}
+  .grid,.steps,.gallery,.faq,.foot .cols{grid-template-columns:1fr}
+  .brand small,.top .btn span{display:none}
+  .top .wrap{gap:14px}
+  .hero{padding:40px 0}
+}

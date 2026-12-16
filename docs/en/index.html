@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merlin Cockpit · Your XCP-ng infrastructure in real time</title>
+<meta name="description" content="Merlin Cockpit connects read-only to Xen Orchestra and brings XCP-ng pools, hosts, VMs, storage, network and backups together on one live screen, with Merlin Advice to quantify risks.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/merlin-eye.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/merlin-eye-180.png">
+<link rel="alternate" hreflang="fr" href="../">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-github" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-orb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5" opacity=".55"/><circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-vm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-sr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13"/><path d="M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2.5h12V16"/></symbol>
+  <symbol id="i-bkp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v5h5"/><path d="M12 8v4.5l3 2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-upd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></symbol>
+  <symbol id="i-audit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 9.5V20h12V9.5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 7l2.5 2.5"/></symbol>
+  <symbol id="i-mask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12s3.5-6 9-6c1.8 0 3.3.6 4.6 1.4M21 12s-3.5 6-9 6c-1.8 0-3.3-.6-4.6-1.4"/><path d="M4 20L20 4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.1-7.5 9.5-4.3-1.4-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="mark"><img src="../assets/merlin-eye-96.png" width="40" height="40" alt=""></span>
+      <span><b>Merlin <span>Cockpit</span></b><small>See everything, in real time.</small></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#merlin-advice">Merlin Advice</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#security">Security</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="top-end">
+      <div class="lang"><a href="../" lang="fr" hreflang="fr">FR</a><span aria-hidden="true">|</span><a href="./" aria-current="page" lang="en">EN</a></div>
+      <a class="btn primary sm" href="https://github.com/Merlin-Omnivision/Merlin-Cockpit"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="content">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Your XCP-ng infrastructure in real time, on a single screen</h1>
+        <p class="lead">Merlin Cockpit connects read-only to Xen Orchestra and brings pools, hosts, virtual machines, storage, network and backups together on one screen, updated live. Merlin Advice quantifies the risks and ranks the actions to take.</p>
+        <div class="ctas">
+          <a class="btn primary" href="../demo/?lang=en"><svg class="ico" aria-hidden="true"><use href="#i-orb"/></svg>Try the demo</a>
+          <a class="btn ghost" href="https://github.com/Merlin-Omnivision/Merlin-Cockpit"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>View on GitHub</a>
+          <a class="btn ghost" href="#features">See the features</a>
+        </div>
+        <ul class="checks">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Read-only</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Node.js 22 or Docker</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Built-in HTTPS</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>English and French</li>
+        </ul>
+        <p class="compat">Works with <b>Xen Orchestra</b> and its REST API, and the <b>XCP-ng</b> pools it manages.</p>
+      </div>
+      <figure class="shot">
+        <div class="frame">
+          <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Merlin Cockpit · Overview</span></div>
+          <img src="../assets/cockpit-overview-en.jpg" width="2000" height="1125" alt="Merlin Cockpit overview: key figures on the left, topology orb in the center, live activity on the right.">
+        </div>
+        <figcaption>Demo with fictitious data.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <h2>Eleven views, one screen</h2>
+      <p class="intro">Every view fits the window: metrics on the left, the main view in the center, details on the right. Xen Orchestra events update everything as soon as they arrive.</p>
+      <div class="grid">
+        <article class="card"><h3><svg class="ico" aria-hidden="true"><use href="#i-orb"/></svg>Overview</h3><p>The orb stands for Xen Orchestra, surrounded by your pools, repositories and networks. Each event sends a beam to the component concerned and to its tab.</p></article>
+        <article class="card"><h3><svg class="ico" aria-hidden="true"><use href="#i-pool"/></svg>Pools &amp; hosts</h3><p>CPU and memory load, version, master, high availability and pending reboots of every host.</p></article>
+        <article class="card"><h3><svg class="ico" aria-hidden="true"><use href="#i-vm"/></svg>Virtual machines</h3><p>Network, IP addresses, backup and snapshots of every VM, with its CPU, memory, network and disk charts over 6 hours, 24 hours or 7 days.</p></article>
+        <article class="card"><h3><svg class="ico" aria-hidden="true"><use href="#i-sr"/></svg>Storage</h3><p>Usage of every repository against the alert threshold, 30-day history and largest disks.</p></article>
+        <article class="card"><h3><svg class="ico" aria-hidden="true"><use href="#i-net"/></svg>Network</h3><p>Host traffic over 24 hours, VLAN, MTU and connected VMs of every network, physical links and bonds.</p></article>
+        <article class="card"><h3><svg class="ico" aria-hidden="true"><use href="#i-bkp"/></svg>Backups</h3><p>Job timeline, failures, VM coverage and RPO, backup repository usage.</p></article>
+        <article class="card"><h3><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>Alerts</h3><p>13 rules, XCP-ng alarms included, with the recommended action, the timeline and acknowledgment.</p></article>
+        <article class="card"><h3><svg class="ico" aria-hidden="true"><use href="#i-upd"/></svg>Updates</h3><p>Missing patches per host and a rolling update plan checked against nightly backups.</p></article>
+        <article class="card"><h3><svg class="ico" aria-hidden="true"><use href="#i-audit"/></svg>Audit log</h3><p>30 days of actions in Xen Orchestra, sensitive actions and failures, passwords and tokens masked.</p></article>
+      </div>
+      <ul class="legend" aria-label="Beam colors">
+        <li><i style="background:#3cc3f2"></i>Routine operation</li>
+        <li><i style="background:#f2b33d"></i>Warning</li>
+        <li><i style="background:#f25a6e"></i>Critical incident</li>
+        <li><i style="background:#3cc47f"></i>Resolution</li>
+      </ul>
+      <p class="note">Full screen, automatic tab rotation and light and dark themes for wall displays. The Anonymize button replaces names, addresses and users with pseudonyms, for a demo or a screenshot sent to support. Complete documentation is built into the cockpit.</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="merlin-advice">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>Merlin Advice: risks quantified, actions ranked</h2>
+          <ul class="bullets">
+            <li><b>Health score</b><span>25 weighted checks in eight domains, with the score’s 30-day trend. Critical issues are named, whatever the score.</span></li>
+            <li><b>Priority calculations</b><span>N−1 capacity, CPU consolidation, rightsizing from measured CPU, repository saturation, 24-month projection.</span></li>
+            <li><b>Recommendations</b><span>The finding, the detailed calculation and the recommended action, with a link to the tab concerned.</span></li>
+            <li><b>Catalog</b><span>271 indicators, each with its formula, type and value.</span></li>
+          </ul>
+        </div>
+        <figure class="shot">
+          <div class="frame">
+            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Merlin Cockpit · Merlin Advice</span></div>
+            <img src="../assets/cockpit-merlin-advice-en.jpg" width="2000" height="1125" loading="lazy" alt="Merlin Advice: health score, diagnosis by domain, N−1 calculation per pool and recommendations.">
+          </div>
+          <figcaption>Score, N−1 calculation per pool and recommendations, on fictitious data.</figcaption>
+        </figure>
+      </div>
+      <div class="gallery">
+        <figure class="shot">
+          <div class="frame"><img src="../assets/cockpit-network-en.jpg" width="2000" height="1125" loading="lazy" alt="Network view: traffic by network over 24 hours, networks and host physical interfaces."></div>
+          <figcaption>Network: 24-hour traffic, networks and physical interfaces.</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame"><img src="../assets/cockpit-alerts-en.jpg" width="2000" height="1125" loading="lazy" alt="Alerts view: active alerts by severity, alert details and alerts resolved over 14 days."></div>
+          <figcaption>Alerts: severity, recommended action and timeline.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="intro">A small service, the collector, runs on your network. It reads Xen Orchestra, keeps the history and serves the cockpit.</p>
+      <ol class="steps">
+        <li><h3>Create a read-only token</h3><p>In Xen Orchestra, a read-only account and its token, to enter in the collector’s settings file.</p></li>
+        <li><h3>Start the collector</h3><p>With Node.js 22, nothing to install: <code>npm run check</code> tests the connection, <code>npm start</code> starts the service. Or with Docker: <code>docker compose up -d</code>.</p></li>
+        <li><h3>Open the cockpit</h3><p>It is served on port 8780 of the server, to every workstation on your network, and updates live. Charts fill in as measurements accumulate.</p></li>
+      </ol>
+      <div class="flow" aria-label="Data flow">
+        <div><b>Xen Orchestra</b><span>REST API, event stream</span></div>
+        <em aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></em>
+        <div><b>Collector</b><span>measurements every 5 minutes, SQLite history</span></div>
+        <em aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></em>
+        <div><b>Browser</b><span>live updates</span></div>
+      </div>
+      <p class="note">Want to try it first? <a href="../demo/?lang=en">Try the online demo</a>, with fictitious data. On your own machine, open <code>index.html</code> for the same demo, or run <code>npm run demo</code>, which simulates a Xen Orchestra.</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="security">
+    <div class="wrap">
+      <h2>Your data stays with you</h2>
+      <p class="intro">The cockpit observes; it does not act. It is reachable from the workstations on your network: protect access with a user name and password, and serve it over HTTPS, directly or behind a proxy.</p>
+      <div class="grid two">
+        <article class="card"><h3><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>Read-only</h3><p>Merlin Cockpit changes nothing, neither in Xen Orchestra nor in your pools.</p></article>
+        <article class="card"><h3><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Runs locally</h3><p>The history is a SQLite file on your server. The collector only talks to your Xen Orchestra.</p></article>
+        <article class="card"><h3><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>Protected token</h3><p>The token stays on the server: never sent to the browser, never written to the logs.</p></article>
+        <article class="card"><h3><svg class="ico" aria-hidden="true"><use href="#i-audit"/></svg>Masked secrets</h3><p>Passwords and tokens in the audit and task logs are masked before they reach the page.</p></article>
+        <article class="card"><h3><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>Protected access</h3><p>User name and password, and HTTPS served directly by the collector with your organization’s certificate, over TLS 1.3.</p></article>
+        <article class="card"><h3><svg class="ico" aria-hidden="true"><use href="#i-mask"/></svg>Anonymized display</h3><p>One button replaces names, IP addresses and users with pseudonyms, for a demo or a screenshot sent to support.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section omni" id="omnivision">
+    <div class="wrap">
+      <div>
+        <h2>Go further with Merlin Omnivision</h2>
+        <p class="intro">Merlin Cockpit works on its own. Merlin Omnivision also offers Merlin Zen Tools, a complete inventory of your XCP-ng pools in an Excel workbook, and virtualized infrastructure audits.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn primary" href="https://www.merlin-omnivision.fr" target="_blank" rel="noopener">Discover Merlin Omnivision<span class="vh"> (opens in a new tab)</span></a>
+        <a class="btn ghost" href="https://mzt.merlin-omnivision.com/en" target="_blank" rel="noopener">Merlin Zen Tools<span class="vh"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        <div><dt>Is Merlin Cockpit free?</dt><dd>Yes. Its license lets you install and use it free of charge, for personal or professional purposes, to monitor your own infrastructures. Modifying it, redistributing it or using it on behalf of customers requires Selceon’s consent. <a href="https://github.com/Merlin-Omnivision/Merlin-Cockpit/blob/main/LICENSE">Read the license</a>.</dd></div>
+        <div><dt>Does Merlin Cockpit change my infrastructure?</dt><dd>No. The collector only reads; the one write request it sends subscribes to the Xen Orchestra event stream and changes nothing in the infrastructure. Alert acknowledgments stay inside the cockpit.</dd></div>
+        <div><dt>What do I need to install?</dt><dd>Node.js 22.13 or later, or Docker, on a machine that can reach Xen Orchestra. The collector has no dependencies to install, and the Docker image includes everything it needs.</dd></div>
+        <div><dt>Does my data leave my network?</dt><dd>The collector only contacts your Xen Orchestra, and the history stays in a local file. The page loads its fonts from Google Fonts; without Internet access it uses system fonts.</dd></div>
+        <div><dt>Can I try it without Xen Orchestra?</dt><dd>Yes: <a href="../demo/?lang=en">try the online demo</a>, with fictitious data. On your own machine, open <code>index.html</code> for the same demo, or run <code>npm run demo</code>, which simulates a live infrastructure.</dd></div>
+        <div><dt>Which Xen Orchestra versions?</dt><dd>Those that expose the REST API <code>/rest/v0</code> and its event stream. <code>npm run check</code> tests what your instance provides.</dd></div>
+        <div><dt>Can I show the cockpit without revealing my data?</dt><dd>Yes. The Anonymize button replaces the names of pools, hosts, VMs, repositories, networks and jobs, users, IP and MAC addresses on screen with consistent pseudonyms such as <code>vm-001</code> or <code>192.0.2.1</code>. A badge shows it on every screenshot.</dd></div>
+        <div><dt>When are the charts complete?</dt><dd>The first points arrive after two measurements, within ten minutes; the 6-hour VM view after 6 hours; trends and percentiles after 3 to 30 days.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="./">
+          <span class="mark"><img src="../assets/merlin-eye-96.png" width="40" height="40" alt=""></span>
+          <span><b>Merlin <span>Cockpit</span></b><small>See everything, in real time.</small></span>
+        </a>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#merlin-advice">Merlin Advice</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="https://github.com/Merlin-Omnivision/Merlin-Cockpit">Source code on GitHub</a></li>
+          <li><a href="https://github.com/Merlin-Omnivision/Merlin-Cockpit/blob/main/LICENSE">License</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Merlin</h4>
+        <ul>
+          <li><a href="https://www.merlin-omnivision.fr" target="_blank" rel="noopener">Merlin Omnivision<span class="vh"> (opens in a new tab)</span></a></li>
+          <li><a href="https://mzt.merlin-omnivision.com/en" target="_blank" rel="noopener">Merlin Zen Tools<span class="vh"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Selceon. Merlin Cockpit is a Selceon product. XCP-ng, Xen Orchestra and Vates are trademarks of Vates. Selceon is not affiliated with Vates.</p>
+  </div>
+</footer>
+</body>
+</html>
